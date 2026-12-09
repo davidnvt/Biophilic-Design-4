@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Biophilic Design | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p .para-letter { font-weight: 700; margin-right: 8px; }
+    .match-wrap { overflow-x: auto; }
+    .match-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 4px; }
+    .match-table th, .match-table td { border: 1px solid #a0a0a0; padding: 7px 4px; text-align: center; vertical-align: middle; }
+    .match-table th { background: #f1f2ec; font-weight: 700; }
+    .match-table td:first-child, .match-table th:first-child { text-align: left; width: 52%; min-width: 200px; line-height: 1.5; padding: 7px 6px; }
+    .match-table td:first-child b { margin-right: 6px; }
+    .match-table td.cell { cursor: pointer; }
+    .match-table td.cell:hover { background: #f6f6f0; }
+    .match-table input { width: 16px; height: 16px; accent-color: #000; cursor: pointer; }
+    .match-table td.is-correct { background: #e9f6ec; outline: 2px solid #1e8e3e; outline-offset: -2px; }
+    .match-table td.is-wrong { background: #fdecee; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+
+    .mc-question { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+    .mc-options { display: flex; flex-direction: column; gap: 2px; }
+    .mc-options label {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 5px 8px; font-size: 15px; line-height: 1.5; cursor: pointer; width: fit-content;
+    }
+    .mc-options label:hover { background: #f1f2ec; }
+    .mc-options input { width: 16px; height: 16px; margin-top: 3px; accent-color: #000; flex-shrink: 0; }
+    .mc-options label b { min-width: 14px; }
+    .mc-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .mc-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .opt-list { margin: 6px 0 0 0; padding-left: 0; list-style: none; }
+    .opt-list li { margin-bottom: 4px; }
+    .sent-item { font-size: 15px; line-height: 2.1; margin-bottom: 10px; }
+    .sent-item b { margin-right: 8px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 2</strong><br>Read the text and answer questions 14–26.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Biophilic Design</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="para-letter">A</span>Biophilic design, a movement related to green architecture, has gained much <span class="v b1" data-word="momentum" data-level="b1">momentum</span> within the building community in recent years. The <span class="v b2" data-word="premise" data-level="b2">premise</span> of biophilic design seeks both to avoid or minimize harmful impacts on the natural environment, and equally importantly, to provide and <span class="v b1" data-word="restore" data-level="b1">restore</span> beneficial contacts between people and nature in the built environment.</p>
+        <p><span class="para-letter">B</span>People have a psychologically developed need to <span class="v b1" data-word="commune" data-level="b1">commune</span> with nature but this has frequently been <span class="v b1" data-word="neglected" data-level="b1">neglected</span>. All too often, <span class="v b1" data-word="architects" data-level="b1">architects</span> have put creative <span class="v b2" data-word="originality" data-level="b2">originality</span> before the needs of the people who have to live and work in their futuristic constructions, with <span class="v b1" data-word="scant" data-level="b1">scant</span> <span class="v b1" data-word="regard" data-level="b1">regard</span> for emotional, as well as practical, <span class="v b1" data-word="considerations" data-level="b1">considerations</span>. Biophilic design does not <span class="v b2" data-word="advocate" data-level="b2">advocate</span> tree houses or <span class="v b1" data-word="cave" data-level="b1">cave</span>-<span class="v b1" data-word="dwelling" data-level="b1">dwelling</span>, but it does provide the nature-based features that maximize human functioning and health. Though not technically a biophilic design, Fallingwater — the <span class="v b1" data-word="stunning" data-level="b1">stunning</span> house in <span class="v b1" data-word="rural" data-level="b1">rural</span> Pennsylvania designed in the 1930s by Frank Lloyd Wright — <span class="v b2" data-word="arguably" data-level="b2">arguably</span> speaks to the human soul much more than the <span class="v b2" data-word="boxlike blocks" data-level="b2">boxlike blocks</span> of flats designed by his <span class="v b1" data-word="contemporary" data-level="b1">contemporary</span> Le Corbusier.</p>
+        <p><span class="para-letter">C</span>In the modern world, much of our built environment is <span class="v b1" data-word="obstructing" data-level="b1">obstructing</span> the <span class="v b1" data-word="age-old" data-level="b1">age-old</span> connection between humans and nature. The rates of technological progress are far <span class="v b1" data-word="exceeding" data-level="b1">exceeding</span> rates of <span class="v b2" data-word="psychological evolution" data-level="b2">psychological evolution</span>, leaving us <span class="v b1" data-word="ill-equipped" data-level="b1">ill-equipped</span> to cope with our lifestyle, which in turn leads to increased stress. Because biophilia <span class="v b1" data-word="attempts" data-level="b1">attempts</span> to <span class="v b1" data-word="integrate" data-level="b1">integrate</span> basic and current needs, it can <span class="v b1" data-word="alleviate" data-level="b1">alleviate</span> the difficulties caused by the brain's constant <span class="v b1" data-word="attempts" data-level="b1">attempts</span> to function in a modern environment it has not yet <span class="v b1" data-word="evolved" data-level="b1">evolved</span> to <span class="v b1" data-word="handle" data-level="b1">handle</span>. For example, one <span class="v b1" data-word="crucial" data-level="b1">crucial</span> element of the natural landscape to human health is sunlight. We are <span class="v b2" data-word="evolutionarily" data-level="b2">evolutionarily</span> programmed to respond positively to sunny areas over dark or <span class="v b1" data-word="overcast" data-level="b1">overcast</span> ones, and sense that they will <span class="v b1" data-word="foster" data-level="b1">foster</span> <span class="v b1" data-word="restoration" data-level="b1">restoration</span>, improve emotional well-being and promote health.</p>
+        <p><span class="para-letter">D</span>Because of its <span class="v b1" data-word="tremendous" data-level="b1">tremendous</span> impact on human psychology, biophilic design plays a vital role in healthcare and healthcare delivery. The current healthcare system contains many <span class="v b1" data-word="flaws" data-level="b1">flaws</span>, especially in its physical spaces. Hospitals, <span class="v b1" data-word="clinics" data-level="b1">clinics</span>, and offices are high-stress environments for patients, visitors and healthcare professionals alike. One well-known study looked at the impact of nature on patients after <span class="v b1" data-word="surgery" data-level="b1">surgery</span>. One group had a view of a tree; the others had a window looking onto a brick wall. The first group had shorter hospital stays, received fewer negative comments from the nurses, required fewer <span class="v b2" data-word="analgesics" data-level="b2">analgesics</span>, and had <span class="v b1" data-word="slightly" data-level="b1">slightly</span> fewer <span class="v b2" data-word="post-operative complications" data-level="b2">post-operative complications</span>.</p>
+        <p><span class="para-letter">E</span>As a consequence of this and other studies, nature and nature-based design have been <span class="v b1" data-word="integrated" data-level="b1">integrated</span> into the physical design of many hospitals. For example, Dartmouth-Hitchcock Medical Center (DHMC) in New Hampshire <span class="v b2" data-word="boasts an atrium design" data-level="b2">boasts an atrium design</span>, <span class="v b1" data-word="illuminating" data-level="b1">illuminating</span> the <span class="v b2" data-word="entire facility" data-level="b2">entire facility</span>. Natural elements also <span class="v b1" data-word="permeate" data-level="b1">permeate</span> the building, including wood, stone, and numerous live plants. While DHMC was built to <span class="v b1" data-word="incorporate" data-level="b1">incorporate</span> these qualities, other hospitals have had biophilic features added to existing structures. The application of biophilia's concepts to <span class="v b2" data-word="interior design" data-level="b2">interior design</span> in hospitals has increased substantially as administrators have <span class="v b1" data-word="witnessed" data-level="b1">witnessed</span> patients' positive responses to nature.</p>
+        <p><span class="para-letter">F</span>Many existing buildings contain biophilic elements, but only a few have been built with the specific idea of biophilic design in mind. One such building is the Adam Joseph Lewis Center for Environmental Studies at Oberlin College, in Ohio. The director of Oberlin's Environmental Studies Program, David Orr, explained the building's goals were 'to create not just a place for classes but rather a building that would help to <span class="v b2" data-word="redefine" data-level="b2">redefine</span> the relationship between humankind and the environment — one that would expand <span class="v b2" data-word="our sense of ecological possibilities" data-level="b2">our sense of ecological possibilities</span>'. The Lewis Center is sustainable in <span class="v b2" data-word="a broader sense" data-level="b2">a broader sense</span> than in the <span class="v b1" data-word="typical" data-level="b1">typical</span> application of the word. It <span class="v b1" data-word="harnesses" data-level="b1">harnesses</span> solar power, <span class="v b1" data-word="utilizes" data-level="b1">utilizes</span> both active and passive air systems, and <span class="v b1" data-word="monitors" data-level="b1">monitors</span> the weather to <span class="v b1" data-word="adapt to" data-level="b1">adapt to</span> conditions. The Center's 'Living Machine' treats wastewater by combining traditional wastewater technology with wetland ecosystems' purification processes, producing water that can be used in the toilets and for <span class="v b1" data-word="irrigation" data-level="b1">irrigation</span>. In their design, Orr and his team of architects engineered a healthy and comfortable space for students, while ensuring the surrounding environment was undamaged.</p>
+        <p><span class="para-letter">G</span>Another example is the University of Guelph-Humber building in Ontario, Canada. It contains a centrally located bio-wall, <span class="v b2" data-word="vertically spanning" data-level="b2">vertically spanning</span> the building. The wall is covered in <span class="v b1" data-word="dense" data-level="b1">dense</span> <span class="v b1" data-word="foliage" data-level="b1">foliage</span> which not only connects people to nature on the inside of the building, but also functions as a new <span class="v b2" data-word="filtration" data-level="b2">filtration</span> system <span class="v b1" data-word="prototype" data-level="b1">prototype</span>. The wall <span class="v b1" data-word="purifies" data-level="b1">purifies</span> the air and has the <span class="v b1" data-word="potential" data-level="b1">potential</span> to <span class="v b1" data-word="fulfill" data-level="b1">fulfill</span> the building's fresh air <span class="v b1" data-word="intake" data-level="b1">intake</span> requirements. This is another example of how biophilic design <span class="v b1" data-word="principles" data-level="b1">principles</span> can be applied in a variety of <span class="v b1" data-word="contexts" data-level="b1">contexts</span>. These examples prove that the built environment need not <span class="v b2" data-word="interfere with" data-level="b2">interfere with</span> biological human needs to <span class="v b1" data-word="commune with" data-level="b1">commune with</span> nature, nor with existing ecological systems.</p>
+        <p><span class="para-letter">H</span>Ancient architects built for their cultures, which were almost always more <span class="v b1" data-word="in touch with" data-level="b1">in touch with</span> the earth than western society of the present. They <span class="v b1" data-word="mimicked" data-level="b1">mimicked</span> nature's forms, producing <span class="v b1" data-word="magnificent" data-level="b1">magnificent</span> structures with which we are still <span class="v b1" data-word="awed" data-level="b1">awed</span> — though biophilic design is <span class="v b2" data-word="a novel concept" data-level="b2">a novel concept</span>, they certainly <span class="v b1" data-word="employed" data-level="b1">employed</span> some of its recommendations. Today, we can add another <span class="v b1" data-word="layer" data-level="b1">layer</span> to this tradition and ensure maximal benefit for our planet and ourselves.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 2</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const PARAS = 'ABCDEFGH'.split('');
+    const CORRECT = {
+        q14: "C", q15: "B", q16: "A", q17: "H", q18: "B", q19: "F",
+        q20: ["technological"], q21: ["stress"], q22: ["sunlight"], q23: ["tree"], q24: ["air"],
+        mc25: ["B", "D"]
+    };
+
+    const matchItems = [
+        { num: 14, text: "a description of how rapid change has a negative effect on people" },
+        { num: 15, text: "a reference to an architect whose designs were uncharacteristic of biophilia" },
+        { num: 16, text: "a definition of the two main aims of biophilia" },
+        { num: 17, text: "a positive claim about early forms of architecture" },
+        { num: 18, text: "a reference to the fact that many architects are too focused on innovation" },
+        { num: 19, text: "a description of features which conserve energy in a biophilic design" }
+    ];
+    const sentenceItems = [
+        { num: 20, before: "In the modern world, ", after: " advancements are happening so quickly that humans are unable to adjust to them." },
+        { num: 21, before: "Biophilia can help us deal with the ", after: " caused by the difficulties of our current lifestyles." },
+        { num: 22, before: "People instinctively feel more comfortable in places which have plenty of ", after: ", something which is necessary for health and well-being." },
+        { num: 23, before: "An experiment designed to test the effect of nature on patient recovery times found that those who could see a ", after: " made a faster recovery." },
+        { num: 24, before: "There is a biophilic design feature in the University of Guelph-Humber building which improves the quality of the ", after: "." }
+    ];
+    const mcGroups = {
+        mc25: {
+            first: 25,
+            question: "Which <b>TWO</b> statements does the writer make about the Adam Joseph Lewis Center at Oberlin College?",
+            options: {
+                A: "It was the first educational establishment designed with biophilic principles.",
+                B: "It is beneficial for both students and the environment.",
+                C: "It has established new concepts for classroom design.",
+                D: "It aims to inspire new ways of thinking about the environment.",
+                E: "It provides solar power to other buildings in the surrounding area."
+            }
+        }
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        14: {
+            kw: "how <b>rapid change</b> has a <b>negative effect</b> on people",
+            loc: "Đoạn C, câu 2",
+            quote: "The rates of <b>technological progress are far exceeding rates of psychological evolution</b>, leaving us <b>ill-equipped to cope with our lifestyle</b>, which in turn <b>leads to increased stress</b>.",
+            vi: "\"rapid change\" ứng với việc tốc độ tiến bộ công nghệ vượt xa tốc độ tiến hóa tâm lý. \"negative effect on people\" ứng với việc con người không theo kịp lối sống và bị căng thẳng nhiều hơn. Đáp án: <b>C</b>.",
+            tip: "Câu 20 và câu 21 cũng lấy thông tin từ chính câu này."
+        },
+        15: {
+            kw: "an architect whose designs were <b>uncharacteristic of biophilia</b>",
+            loc: "Đoạn B, câu cuối",
+            quote: "...Fallingwater ... designed in the 1930s by Frank Lloyd Wright — arguably speaks to the human soul much more than <b>the boxlike blocks of flats designed by his contemporary Le Corbusier</b>.",
+            vi: "\"uncharacteristic of biophilia\" (không mang đặc điểm của thiết kế ưa sinh học) ứng với các khối chung cư hình hộp của Le Corbusier, bị so sánh là kém chạm tới tâm hồn con người hơn công trình của Wright. Đáp án: <b>B</b>.",
+            tip: "Frank Lloyd Wright cũng được nhắc tới, nhưng công trình của ông được khen là gần với con người hơn. Kiến trúc sư bị đem ra đối lập là Le Corbusier."
+        },
+        16: {
+            kw: "a definition of the <b>two main aims</b> of biophilia",
+            loc: "Đoạn A, câu 2",
+            quote: "The premise of biophilic design seeks both <b>to avoid or minimize harmful impacts on the natural environment</b>, and equally importantly, <b>to provide and restore beneficial contacts between people and nature</b> in the built environment.",
+            vi: "\"two main aims\" ứng với cấu trúc \"both ... and equally importantly ...\": (1) tránh hoặc giảm tác hại tới môi trường tự nhiên, (2) tạo và khôi phục sự gắn kết có lợi giữa con người và thiên nhiên. \"definition\" ứng với \"premise\" (tiền đề). Đáp án: <b>A</b>.",
+            tip: "Cấu trúc \"both ... and ...\" là dấu hiệu của hai ý song song."
+        },
+        17: {
+            kw: "a <b>positive claim</b> about <b>early forms of architecture</b>",
+            loc: "Đoạn H, câu 1 và câu 2",
+            quote: "<b>Ancient architects</b> built for their cultures, which were almost always more in touch with the earth ... They mimicked nature's forms, producing <b>magnificent structures with which we are still awed</b>...",
+            vi: "\"early forms of architecture\" ứng với \"ancient architects\". \"positive claim\" ứng với lời khen: các công trình \"magnificent\" (tráng lệ) khiến ta \"still awed\" (vẫn kinh ngạc), và họ đã áp dụng một số nguyên tắc của thiết kế ưa sinh học. Đáp án: <b>H</b>.",
+            tip: "Fallingwater ở đoạn B được xây từ thập niên 1930, không phải \"early forms of architecture\"."
+        },
+        18: {
+            kw: "many architects are <b>too focused on innovation</b>",
+            loc: "Đoạn B, câu 2",
+            quote: "<b>All too often, architects have put creative originality before the needs of the people</b> who have to live and work in their futuristic constructions...",
+            vi: "\"too focused on innovation\" ứng với \"put creative originality before the needs of the people\" (đặt sự độc đáo sáng tạo lên trên nhu cầu của con người). \"many\" ứng với \"all too often\". Đáp án: <b>B</b>.",
+            tip: "Đề có NB nên một đoạn có thể là đáp án của nhiều câu. Đoạn B là đáp án của cả câu 15 và câu 18."
+        },
+        19: {
+            kw: "features which <b>conserve energy</b> in a biophilic design",
+            loc: "Đoạn F, câu 5 và câu 6",
+            quote: "It <b>harnesses solar power</b>, utilizes both active and passive air systems, and monitors the weather to adapt to conditions. The Center's 'Living Machine' <b>treats wastewater</b> ... producing water that can be used in the toilets and for irrigation.",
+            vi: "\"features which conserve energy\" ứng với các tính năng của Lewis Center: dùng năng lượng mặt trời, hệ thống không khí chủ động và thụ động, theo dõi thời tiết để điều chỉnh, và xử lý nước thải để tái sử dụng. Đáp án: <b>F</b>.",
+            tip: "Đoạn G cũng có tính năng xanh (bức tường cây lọc không khí), nhưng đó là làm sạch không khí, không phải tiết kiệm năng lượng."
+        },
+        20: {
+            kw: "______ advancements are happening <b>so quickly</b> that humans are <b>unable to adjust</b>",
+            loc: "Đoạn C, câu 2",
+            quote: "The rates of <b>technological progress</b> are far exceeding rates of psychological evolution, leaving us ill-equipped to cope with our lifestyle...",
+            vi: "\"advancements\" = \"progress\". \"happening so quickly\" ứng với \"far exceeding\". \"unable to adjust\" = \"ill-equipped to cope\". Chỗ trống cần tính từ đứng trước danh từ: <b>technological</b>.",
+            tip: "Viết đúng dạng tính từ \"technological\", không viết \"technology\"."
+        },
+        21: {
+            kw: "help us <b>deal with</b> the ______ caused by the difficulties of our current lifestyles",
+            loc: "Đoạn C, câu 2 và câu 3",
+            quote: "...leaving us ill-equipped to cope with our lifestyle, which in turn leads to <b>increased stress</b>. Because biophilia attempts to integrate basic and current needs, it can <b>alleviate</b> the difficulties...",
+            vi: "\"help us deal with\" ứng với \"alleviate\" (làm giảm nhẹ). Thứ do lối sống hiện đại gây ra là <b>stress</b> (căng thẳng).",
+            tip: ""
+        },
+        22: {
+            kw: "places which have <b>plenty of</b> ______, <b>necessary for health</b> and well-being",
+            loc: "Đoạn C, hai câu cuối",
+            quote: "For example, one crucial element of the natural landscape to human health is <b>sunlight</b>. We are evolutionarily programmed to <b>respond positively to sunny areas</b> over dark or overcast ones...",
+            vi: "\"instinctively feel more comfortable\" ứng với \"evolutionarily programmed to respond positively\" (về mặt tiến hóa đã được lập trình để phản ứng tích cực). \"necessary for health\" ứng với \"crucial element ... to human health\". Đáp án: <b>sunlight</b> (ánh nắng).",
+            tip: "Không điền \"sunny\" vì đó là tính từ; sau \"plenty of\" cần danh từ."
+        },
+        23: {
+            kw: "those who <b>could see a</b> ______ made a <b>faster recovery</b>",
+            loc: "Đoạn D, câu 4 và câu 5",
+            quote: "<b>One group had a view of a tree</b>; the others had a window looking onto a brick wall. <b>The first group had shorter hospital stays</b>...",
+            vi: "\"could see\" = \"had a view of\". \"made a faster recovery\" ứng với \"shorter hospital stays\" (nằm viện ngắn hơn). Đáp án: <b>tree</b> (cái cây).",
+            tip: "Không điền \"wall\": nhóm nhìn ra bức tường gạch mới là nhóm hồi phục chậm hơn."
+        },
+        24: {
+            kw: "a feature in the Guelph-Humber building which <b>improves the quality of the</b> ______",
+            loc: "Đoạn G, câu 4",
+            quote: "<b>The wall purifies the air</b> and has the potential to fulfill the building's fresh air intake requirements.",
+            vi: "\"improves the quality of\" = \"purifies\" (làm sạch). Thứ được làm sạch là <b>air</b> (không khí).",
+            tip: ""
+        },
+        mc25: {
+            loc: "Đoạn F",
+            quote: "...David Orr, explained the building's goals were 'to create not just a place for classes but rather a building that would <b>help to redefine the relationship between humankind and the environment</b> — one that would expand our sense of ecological possibilities'. ... Orr and his team of architects engineered <b>a healthy and comfortable space for students, while ensuring the surrounding environment was undamaged</b>.",
+            vi: "Lewis Center vừa tạo không gian lành mạnh cho sinh viên, vừa giữ môi trường xung quanh không bị tổn hại (<b>B</b>). Mục tiêu của tòa nhà là định nghĩa lại mối quan hệ giữa con người và môi trường, mở rộng nhận thức về các khả năng sinh thái (<b>D</b>).",
+            opts: {
+                A: "Bài nói đây là một trong số ít (\"only a few\") tòa nhà được xây theo thiết kế ưa sinh học, không nói là tòa nhà giáo dục <b>đầu tiên</b>.",
+                B: "\"beneficial for both students and the environment\" = \"a healthy and comfortable space for students, while ensuring the surrounding environment was undamaged\".",
+                C: "Bài nói tòa nhà \"not just a place for classes\" (không chỉ là nơi học), nhưng không nói nó tạo ra khái niệm mới về thiết kế lớp học.",
+                D: "\"aims to inspire new ways of thinking about the environment\" = \"goals were ... to redefine the relationship between humankind and the environment\" và \"expand our sense of ecological possibilities\".",
+                E: "Bài chỉ nói tòa nhà \"harnesses solar power\" (khai thác năng lượng mặt trời) cho chính nó, không nói cung cấp điện cho các tòa nhà khác."
+            },
+            tip: "Phương án E mượn cụm \"solar power\" có trong bài nhưng thêm chi tiết \"other buildings\". Phương án sai thường thêm thông tin mà bài không nói."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => ({ q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", q20:"",q21:"",q22:"",q23:"",q24:"", mc25: [] });
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 19 ? 'match' : (n <= 24 ? 'gap' : 'mc');
+    const groupOf = n => 'mc25';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!?'"’]/g, '');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const mcScore = g => user[g].filter(l => CORRECT[g].includes(l)).length;
+    function isCorrect(n) {
+        const k = kindOf(n);
+        if (k === 'match') return user[`q${n}`] === CORRECT[`q${n}`];
+        if (k === 'gap') return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+        const g = groupOf(n);
+        return n === mcGroups[g].first ? mcScore(g) >= 1 : mcScore(g) >= 2;
+    }
+    function isAnswered(n) {
+        const k = kindOf(n);
+        if (k === 'mc') { const g = groupOf(n); return n === mcGroups[g].first ? user[g].length >= 1 : user[g].length >= 2; }
+        return !!norm(user[`q${n}`]);
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const key = CORRECT['q' + n];
+        const ans = Array.isArray(key) ? key[0] : key;
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${raw ? esc(raw) : '(bỏ trống)'}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    function mcExpHtml(g) {
+        const e = explanations[g], first = mcGroups[g].first, s = mcScore(g);
+        const yours = user[g].length ? [...user[g]].sort().join(', ') : '(bỏ trống)';
+        return `
+            <div class="verdict">Câu ${first}–${first + 1}: đúng ${s}/2 | Bạn chọn: <u>${yours}</u> | Đáp án: <u>${CORRECT[g].join(', ')}</u></div>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            <p><b>Phân tích từng phương án:</b></p>
+            <ul class="opt-list">
+                ${Object.entries(e.opts).map(([L, why]) => `<li>${CORRECT[g].includes(L) ? '✅' : '❌'} <b>${L}</b>: ${why}</li>`).join('')}
+            </ul>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = n => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-match">
+            <h2>Questions 14–19</h2>
+            <div class="q-instr">
+                <p>Reading Passage has eight paragraphs, <b>A–H</b>.</p>
+                <p>Which paragraph contains the following information?</p>
+                <p>Write the correct letter, <b>A–H</b>, in boxes 14–19 on your answer sheet.</p>
+                <p><b>NB</b> You may use any letter more than once.</p>
+            </div>
+            <div class="match-wrap">
+            <table class="match-table">
+                <thead><tr><th></th>${PARAS.map(L => `<th>${L}</th>`).join('')}</tr></thead>
+                <tbody>
+                ${matchItems.map(it => `
+                    <tr id="q-${it.num}">
+                        <td><b>${it.num}</b>${it.text}</td>
+                        ${PARAS.map(L => `<td class="cell" data-q="${it.num}" data-val="${L}"><input type="radio" name="q${it.num}" value="${L}" aria-label="${it.num} ${L}" ${user['q' + it.num] === L ? 'checked' : ''} ${dis}></td>`).join('')}
+                    </tr>`).join('')}
+                </tbody>
+            </table>
+            </div>
+            <div class="exp-title" id="matchExpTitle">Giải thích chi tiết câu 14–19</div>
+            ${matchItems.map(it => `<div class="exp" id="exp-${it.num}"></div>`).join('')}
+        </div>`;
+
+        html += `
+        <div class="q-block" id="block-gap">
+            <h2>Questions 20–24</h2>
+            <div class="q-instr">
+                <p>Complete the sentences below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 20–24 on your answer sheet.</p>
+            </div>
+            ${sentenceItems.map(it => `
+            <div class="sent-item"><b>${it.num}</b>${it.before}${gapInput(it.num)}${it.after}</div>`).join('')}
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 20–24</div>
+            ${[20, 21, 22, 23, 24].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+
+        for (const g of ['mc25']) {
+            const G = mcGroups[g], f = G.first;
+            html += `
+        <div class="q-block" id="q-${f}">
+            <h2 id="q-${f + 1}">Questions ${f} and ${f + 1}</h2>
+            <div class="q-instr">
+                <p>Choose <b>TWO</b> letters, <b>A–E</b>.</p>
+                <p>Write the correct letters in boxes ${f} and ${f + 1} on your answer sheet.</p>
+            </div>
+            <div class="mc-question">${G.question}</div>
+            <div class="mc-options" id="opts-${g}">
+                ${Object.entries(G.options).map(([L, t]) => `
+                <label data-val="${L}"><input type="checkbox" value="${L}" ${user[g].includes(L) ? 'checked' : ''} ${dis}><b>${L}</b><span>${t}</span></label>`).join('')}
+            </div>
+            <div class="exp" id="exp-${g}"></div>
+        </div>`;
+        }
+
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        for (let n = 14; n <= 19; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.match-table td.cell').forEach(td => td.addEventListener('click', e => {
+            if (submitted || e.target.tagName === 'INPUT' || !getSelection().isCollapsed) return;
+            const r = td.querySelector('input'); r.checked = true; r.dispatchEvent(new Event('change'));
+        }));
+        for (const g of ['mc25']) {
+            document.querySelectorAll(`#opts-${g} input`).forEach(cb => cb.addEventListener('change', e => {
+                const v = e.target.value;
+                if (e.target.checked) {
+                    if (user[g].length >= 2) { e.target.checked = false; toast('Chỉ được chọn TWO (2) phương án.'); return; }
+                    user[g].push(v);
+                } else user[g] = user[g].filter(x => x !== v);
+                updateNav();
+            }));
+        }
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 2</span>`;
+        for (let n = 14; n <= 26; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const k = kindOf(n);
+            const target = document.getElementById(`q-${k === 'mc' ? mcGroups[groupOf(n)].first : n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: k === 'mc' ? 'start' : 'center' });
+            if (k === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 14; n <= 26; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 14; n <= 26; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (const n of [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (n <= 19) {
+                document.querySelectorAll(`#q-${n} td.cell`).forEach(td => {
+                    if (td.dataset.val === CORRECT['q' + n]) td.classList.add('is-correct');
+                    else if (td.dataset.val === user['q' + n]) td.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        for (const g of ['mc25']) {
+            const s = mcScore(g);
+            score += s;
+            const box = document.getElementById(`exp-${g}`);
+            box.innerHTML = mcExpHtml(g);
+            box.className = `exp show ${s === 2 ? 'ok' : 'bad'}`;
+            document.querySelectorAll(`#opts-${g} label`).forEach(l => {
+                if (CORRECT[g].includes(l.dataset.val)) l.classList.add('is-correct');
+                else if (user[g].includes(l.dataset.val)) l.classList.add('is-wrong');
+            });
+        }
+        ['matchExpTitle', 'gapExpTitle'].forEach(id => document.getElementById(id).classList.add('show'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "momentum", lvl: "b1", en: "force or speed of movement", vn: "đà phát triển, động lực", syn: "impetus, drive", ipa: "/məˈmen.təm/" },
+        { w: "premise", lvl: "b2", en: "idea or theory on which something is based", vn: "tiền đề, giả định", syn: "assumption, foundation", ipa: "/ˈprem.ɪs/" },
+        { w: "restore", lvl: "b1", en: "bring back to original condition", vn: "khôi phục", syn: "renew, reinstate", ipa: "/rɪˈstɔːr/" },
+        { w: "neglected", lvl: "b1", en: "not cared for or paid attention", vn: "bị lãng quên, sao lãng", syn: "ignored, overlooked", ipa: "/nɪˈɡlek.tɪd/" },
+        { w: "originality", lvl: "b2", en: "ability to think creatively", vn: "tính sáng tạo, độc đáo", syn: "innovation, creativity", ipa: "/əˌrɪdʒ.ɪˈnæl.ə.ti/" },
+        { w: "regard", lvl: "b2", en: "attention or consideration", vn: "sự quan tâm, đánh giá", syn: "consideration, heed", ipa: "/rɪˈɡɑːd/" },
+        { w: "scant", lvl: "b1", en: "very little or not enough", vn: "ít ỏi, không đủ", syn: "meager, insufficient", ipa: "/skænt/" },
+        { w: "advocate", lvl: "b2", en: "publicly support or recommend", vn: "chủ trương, ủng hộ", syn: "promote, endorse", ipa: "/ˈæd.və.keɪt/" },
+        { w: "dwelling", lvl: "b1", en: "place where someone lives", vn: "nơi cư trú", syn: "residence, home", ipa: "/ˈdwel.ɪŋ/" },
+        { w: "stunning", lvl: "b1", en: "extremely impressive", vn: "tuyệt đẹp, choáng ngợp", syn: "breathtaking, marvelous", ipa: "/ˈstʌn.ɪŋ/" },
+        { w: "contemporary", lvl: "b1", en: "existing or happening now", vn: "đương đại, cùng thời", syn: "modern, current", ipa: "/kənˈtem.pər.er.i/" },
+        { w: "obstructing", lvl: "b1", en: "blocking or hindering", vn: "cản trở, ngăn chặn", syn: "block, impede", ipa: "/əbˈstrʌk.tɪŋ/" },
+        { w: "exceeding", lvl: "b1", en: "going beyond a limit", vn: "vượt quá", syn: "surpassing, transcending", ipa: "/ɪkˈsiː.dɪŋ/" },
+        { w: "psychological evolution", lvl: "b2", en: "development of mental processes", vn: "tiến hóa tâm lý", syn: "mental adaptation", ipa: "phrase" },
+        { w: "integrate", lvl: "b1", en: "combine into a whole", vn: "tích hợp, hòa nhập", syn: "unify, merge", ipa: "/ˈɪn.tɪ.ɡreɪt/" },
+        { w: "alleviate", lvl: "b1", en: "make less severe", vn: "làm giảm nhẹ", syn: "ease, relieve", ipa: "/əˈliː.vi.eɪt/" },
+        { w: "evolved", lvl: "b1", en: "developed gradually", vn: "tiến hóa, phát triển", syn: "progressed, adapted", ipa: "/iˈvɒlvd/" },
+        { w: "foster", lvl: "b1", en: "encourage development", vn: "nuôi dưỡng, thúc đẩy", syn: "nurture, cultivate", ipa: "/ˈfɒs.tər/" },
+        { w: "restoration", lvl: "b1", en: "return to original state", vn: "sự phục hồi", syn: "renewal, revival", ipa: "/ˌres.təˈreɪ.ʃən/" },
+        { w: "tremendous", lvl: "b1", en: "very great in amount or size", vn: "to lớn, phi thường", syn: "enormous, huge", ipa: "/trɪˈmen.dəs/" },
+        { w: "flaws", lvl: "b1", en: "imperfections or weaknesses", vn: "khiếm khuyết, thiếu sót", syn: "defects, faults", ipa: "/flɔːz/" },
+        { w: "clinics", lvl: "b1", en: "places for medical treatment", vn: "phòng khám", syn: "medical centers", ipa: "/ˈklɪn.ɪks/" },
+        { w: "analgesics", lvl: "b2", en: "pain-relieving drugs", vn: "thuốc giảm đau", syn: "painkillers", ipa: "/ˌæn.əlˈdʒiː.zɪks/" },
+        { w: "post-operative complications", lvl: "b2", en: "medical issues after surgery", vn: "biến chứng sau phẫu thuật", syn: "surgical aftereffects", ipa: "phrase" },
+        { w: "integrated", lvl: "b1", en: "combined into one system", vn: "được tích hợp", syn: "unified, merged", ipa: "/ˈɪn.tɪ.ɡreɪ.tɪd/" },
+        { w: "illuminating", lvl: "b1", en: "providing light or clarity", vn: "chiếu sáng, soi rọi", syn: "lighting up", ipa: "/ɪˈluː.mɪ.neɪ.tɪŋ/" },
+        { w: "entire facility", lvl: "b2", en: "whole building or complex", vn: "toàn bộ cơ sở", syn: "whole premises", ipa: "phrase" },
+        { w: "permeate", lvl: "b1", en: "spread throughout", vn: "thấm vào, lan tỏa", syn: "pervade, infuse", ipa: "/ˈpɜː.mi.eɪt/" },
+        { w: "incorporate", lvl: "b1", en: "include as part of", vn: "kết hợp, gộp vào", syn: "integrate, absorb", ipa: "/ɪnˈkɔː.pər.eɪt/" },
+        { w: "interior design", lvl: "b2", en: "art of designing indoor spaces", vn: "thiết kế nội thất", syn: "internal decoration", ipa: "phrase" },
+        { w: "witnessed", lvl: "b1", en: "seen or experienced", vn: "chứng kiến", syn: "observed, seen", ipa: "/ˈwɪt.nəst/" },
+        { w: "dense", lvl: "b1", en: "thickly packed", vn: "dày đặc", syn: "thick, compact", ipa: "/dens/" },
+        { w: "foliage", lvl: "b1", en: "plant leaves collectively", vn: "tán lá", syn: "greenery, leaves", ipa: "/ˈfəʊ.li.ɪdʒ/" },
+        { w: "purifies", lvl: "b1", en: "removes impurities", vn: "làm sạch, tinh lọc", syn: "cleanses, filters", ipa: "/ˈpjʊə.rɪ.faɪz/" },
+        { w: "contexts", lvl: "b1", en: "circumstances or settings", vn: "bối cảnh", syn: "environments, situations", ipa: "/ˈkɒn.teksts/" },
+        { w: "interfere with", lvl: "b2", en: "prevent or disrupt", vn: "can thiệp, cản trở", syn: "hinder, obstruct", ipa: "phrase" },
+        { w: "mimicked", lvl: "b1", en: "imitated closely", vn: "bắt chước, mô phỏng", syn: "copied, emulated", ipa: "/ˈmɪm.ɪkt/" },
+        { w: "a novel concept", lvl: "b2", en: "a new and original idea", vn: "khái niệm mới lạ", syn: "innovative notion", ipa: "phrase" },
+        { w: "employed", lvl: "b1", en: "used or applied", vn: "sử dụng, áp dụng", syn: "utilized, applied", ipa: "/ɪmˈplɔɪd/" },
+        { w: "harnesses", lvl: "b1", en: "controls and uses energy", vn: "khai thác, sử dụng", syn: "utilizes, exploits", ipa: "/ˈhɑː.nɪ.sɪz/" },
+        // === Các từ mới được thêm ===
+        { w: "commune", lvl: "b1", en: "to have a close relationship with", vn: "giao cảm, kết nối sâu sắc", syn: "connect, bond", ipa: "/kəˈmjuːn/" },
+        { w: "architects", lvl: "b1", en: "people who design buildings", vn: "kiến trúc sư", syn: "designers, planners", ipa: "/ˈɑː.kɪ.teks/" },
+        { w: "considerations", lvl: "b1", en: "factors taken into account", vn: "cân nhắc, yếu tố", syn: "factors, concerns", ipa: "/kənˌsɪd.əˈreɪ.ʃənz/" },
+        { w: "cave", lvl: "b1", en: "natural underground space", vn: "hang động", syn: "cavern, grotto", ipa: "/keɪv/" },
+        { w: "rural", lvl: "b1", en: "relating to countryside", vn: "nông thôn, miền quê", syn: "country, pastoral", ipa: "/ˈrʊə.rəl/" },
+        { w: "arguably", lvl: "b2", en: "it may be argued", vn: "có thể cho rằng", syn: "possibly, debatably", ipa: "/ˈɑːɡ.ju.ə.bli/" },
+        { w: "boxlike blocks", lvl: "b2", en: "square, uniform apartment buildings", vn: "khối nhà hình hộp", syn: "cubic structures", ipa: "phrase" },
+        { w: "age-old", lvl: "b1", en: "very ancient", vn: "lâu đời, cổ xưa", syn: "ancient, time-honored", ipa: "/ˌeɪdʒˈəʊld/" },
+        { w: "ill-equipped", lvl: "b1", en: "not having necessary resources", vn: "không được trang bị đầy đủ", syn: "unprepared, under-resourced", ipa: "/ˌɪl.ɪˈkwɪpt/" },
+        { w: "attempts", lvl: "b1", en: "efforts to do something", vn: "nỗ lực, cố gắng", syn: "tries, endeavors", ipa: "/əˈtempts/" },
+        { w: "handle", lvl: "b1", en: "manage or deal with", vn: "xử lý, đối phó", syn: "manage, cope with", ipa: "/ˈhæn.dəl/" },
+        { w: "crucial", lvl: "b1", en: "extremely important", vn: "quan trọng then chốt", syn: "critical, vital", ipa: "/ˈkruː.ʃəl/" },
+        { w: "evolutionarily", lvl: "b2", en: "from an evolutionary perspective", vn: "về mặt tiến hóa", syn: "by evolution", ipa: "/ˌiː.vəˈluː.ʃən.er.ɪ.li/" },
+        { w: "overcast", lvl: "b1", en: "cloudy sky", vn: "u ám, nhiều mây", syn: "cloudy, gloomy", ipa: "/ˌəʊ.vəˈkɑːst/" },
+        { w: "surgery", lvl: "b1", en: "medical operation", vn: "phẫu thuật", syn: "operation, procedure", ipa: "/ˈsɜː.dʒər.i/" },
+        { w: "slightly", lvl: "b1", en: "to a small degree", vn: "hơi, một chút", syn: "a little, marginally", ipa: "/ˈslaɪt.li/" },
+        { w: "boasts an atrium design", lvl: "b2", en: "features a central open-air courtyard", vn: "tự hào có thiết kế giếng trời", syn: "showcases a central hall", ipa: "phrase" },
+        { w: "redefine", lvl: "b2", en: "define again or differently", vn: "định nghĩa lại", syn: "reinterpret, reshape", ipa: "/ˌriː.dɪˈfaɪn/" },
+        { w: "our sense of ecological possibilities", lvl: "b2", en: "awareness of environmental potential", vn: "ý thức về khả năng sinh thái", syn: "ecological awareness", ipa: "phrase" },
+        { w: "a broader sense", lvl: "b2", en: "more inclusive interpretation", vn: "nghĩa rộng hơn", syn: "wider meaning", ipa: "phrase" },
+        { w: "typical", lvl: "b1", en: "characteristic or common", vn: "điển hình", syn: "standard, usual", ipa: "/ˈtɪp.ɪ.kəl/" },
+        { w: "utilizes", lvl: "b1", en: "makes use of", vn: "sử dụng", syn: "employs, uses", ipa: "/ˈjuː.tɪ.laɪ.zɪz/" },
+        { w: "monitors", lvl: "b1", en: "observes and checks", vn: "giám sát, theo dõi", syn: "tracks, oversees", ipa: "/ˈmɒn.ɪ.təz/" },
+        { w: "adapt to", lvl: "b1", en: "adjust to new conditions", vn: "thích nghi với", syn: "accommodate, conform", ipa: "phrase" },
+        { w: "irrigation", lvl: "b1", en: "supplying water to land", vn: "tưới tiêu", syn: "watering, sprinkling", ipa: "/ˌɪr.ɪˈɡeɪ.ʃən/" },
+        { w: "vertically spanning", lvl: "b2", en: "extending from bottom to top", vn: "trải dài theo chiều dọc", syn: "rising through", ipa: "phrase" },
+        { w: "filtration", lvl: "b2", en: "process of removing particles", vn: "lọc, sự lọc", syn: "purification, straining", ipa: "/fɪlˈtreɪ.ʃən/" },
+        { w: "prototype", lvl: "b1", en: "first model of something", vn: "nguyên mẫu", syn: "model, example", ipa: "/ˈprəʊ.tə.taɪp/" },
+        { w: "potential", lvl: "b1", en: "possibility for future", vn: "tiềm năng", syn: "capability, promise", ipa: "/pəˈten.ʃəl/" },
+        { w: "fulfill", lvl: "b1", en: "meet requirements", vn: "đáp ứng, hoàn thành", syn: "satisfy, achieve", ipa: "/fʊlˈfɪl/" },
+        { w: "intake", lvl: "b1", en: "amount taken in", vn: "lượng hấp thụ", syn: "input, admission", ipa: "/ˈɪn.teɪk/" },
+        { w: "principles", lvl: "b1", en: "fundamental rules", vn: "nguyên tắc", syn: "doctrines, tenets", ipa: "/ˈprɪn.sə.pəlz/" },
+        { w: "commune with", lvl: "b1", en: "to connect intimately with", vn: "giao cảm với", syn: "bond with, connect", ipa: "phrase" },
+        { w: "in touch with", lvl: "b1", en: "aware and connected to", vn: "kết nối, hòa hợp với", syn: "connected to, attuned to", ipa: "phrase" },
+        { w: "magnificent", lvl: "b1", en: "very beautiful and impressive", vn: "tráng lệ, lộng lẫy", syn: "splendid, grand", ipa: "/mæɡˈnɪf.ɪ.sənt/" },
+        { w: "awed", lvl: "b1", en: "filled with wonder and respect", vn: "kinh ngạc, thán phục", syn: "amazed, reverent", ipa: "/ɔːd/" },
+        { w: "layer", lvl: "b1", en: "level or stratum", vn: "lớp, tầng", syn: "stratum, tier", ipa: "/ˈleɪ.ər/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
